@@ -1,0 +1,42 @@
+---
+- name: Install application packages
+  ansible.builtin.apt:
+    name: "{{ application_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Deploy Flask application
+  ansible.builtin.template:
+    src: app.py.j2
+    dest: "{{ application_script_path }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: "application : Reload and restart application service"
+
+- name: Deploy database environment file
+  ansible.builtin.template:
+    src: application.env.j2
+    dest: "/etc/{{ application_service_name }}.env"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  notify: "application : Reload and restart application service"
+
+- name: Deploy systemd service unit
+  ansible.builtin.template:
+    src: three-tier-app.service.j2
+    dest: "/etc/systemd/system/{{ application_service_name }}.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: "application : Reload and restart application service"
+
+- name: Ensure application service is enabled and running
+  ansible.builtin.systemd_service:
+    name: "{{ application_service_name }}"
+    daemon_reload: true
+    state: started
+    enabled: true

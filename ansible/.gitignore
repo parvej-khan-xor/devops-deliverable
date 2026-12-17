@@ -1,0 +1,5 @@
+/inventory/hosts.ini
+*.retry
+.vault-password
+.vault-password-file
+.vault_pass

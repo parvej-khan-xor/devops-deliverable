@@ -1,0 +1,51 @@
+---
+- name: Install PostgreSQL and its Python driver
+  ansible.builtin.apt:
+    name:
+      - "{{ postgresql_package_name }}"
+      - python3-psycopg2
+      - acl
+    state: present
+    update_cache: true
+
+- name: Start and enable PostgreSQL
+  ansible.builtin.service:
+    name: "{{ postgresql_service_name }}"
+    state: started
+    enabled: true
+
+- name: Configure PostgreSQL listening addresses
+  ansible.builtin.lineinfile:
+    path: "{{ postgresql_config_dir }}/postgresql.conf"
+    regexp: '^\s*#?\s*listen_addresses\s*='
+    line: "listen_addresses = '{{ postgresql_listen_addresses }}'"
+  notify: "database : Restart PostgreSQL"
+
+- name: Allow app1 to connect to its database
+  community.postgresql.postgresql_pg_hba:
+    dest: "{{ postgresql_config_dir }}/pg_hba.conf"
+    contype: host
+    databases: "{{ postgresql_database_name }}"
+    users: "{{ postgresql_application_user }}"
+    address: "{{ postgresql_app_ip }}/32"
+    method: scram-sha-256
+    state: present
+  notify: "database : Restart PostgreSQL"
+
+- name: Create the application database user
+  community.postgresql.postgresql_user:
+    name: "{{ postgresql_application_user }}"
+    password: "{{ vault_postgresql_password }}"
+    encrypted: true
+    state: present
+    login_unix_socket: /var/run/postgresql
+  become_user: postgres
+  no_log: true
+
+- name: Create the application database
+  community.postgresql.postgresql_db:
+    name: "{{ postgresql_database_name }}"
+    owner: "{{ postgresql_application_user }}"
+    state: present
+    login_unix_socket: /var/run/postgresql
+  become_user: postgres

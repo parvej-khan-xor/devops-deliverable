@@ -1,0 +1,7 @@
+---
+application_port: 8000
+application_database_host: "{{ hostvars[groups['database'][0]]['ansible_host'] }}"
+application_database_port: "{{ hostvars[groups['database'][0]]['postgresql_port'] }}"
+application_database_name: "{{ hostvars[groups['database'][0]]['postgresql_database_name'] }}"
+application_database_user: "{{ hostvars[groups['database'][0]]['postgresql_application_user'] }}"
+application_database_password: "{{ hostvars[groups['database'][0]]['vault_postgresql_password'] }}"

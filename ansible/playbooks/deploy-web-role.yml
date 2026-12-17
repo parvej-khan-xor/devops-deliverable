@@ -1,0 +1,7 @@
+---
+- name: Deploy the web tier using its role
+  hosts: web
+  become: true
+  gather_facts: true
+  roles:
+    - web

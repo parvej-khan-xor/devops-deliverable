@@ -1,0 +1,8 @@
+---
+- name: Show facts from the web server
+  hosts: web
+  gather_facts: true
+  tasks:
+    - name: Display operating system
+      ansible.builtin.debug:
+                msg: "{{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }}"

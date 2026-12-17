@@ -1,0 +1,12 @@
+server {
+    listen {{ web_server_port }} default_server;
+    server_name {{ web_server_name }};
+
+    location / {
+        proxy_pass http://{{ web_backend_host }}:{{ web_backend_port }};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

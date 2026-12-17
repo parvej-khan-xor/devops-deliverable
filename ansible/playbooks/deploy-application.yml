@@ -1,0 +1,6 @@
+---
+- name: Prepare the application host
+  hosts: app
+  become: true
+  roles:
+    - application

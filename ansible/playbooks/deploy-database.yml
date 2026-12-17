@@ -1,0 +1,7 @@
+---
+- name: Prepare the database host
+  hosts: database
+  become: true
+  gather_facts: false
+  roles:
+    - database

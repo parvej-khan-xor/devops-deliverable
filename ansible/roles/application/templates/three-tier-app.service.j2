@@ -1,0 +1,15 @@
+[Unit]
+Description=Three-tier Flask application
+After=network.target
+
+[Service]
+Type=simple
+User={{ application_system_user }}
+Group={{ application_system_user }}
+EnvironmentFile=/etc/{{ application_service_name }}.env
+ExecStart=/usr/bin/python3 {{ application_script_path }}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+---
+- name: Ensure a lab directory exists
+  hosts: web
+  gather_facts: false
+  tasks:
+    - name: Create the lab directory
+      ansible.builtin.file:
+        path: /tmp/ansible-lab
+        state: directory
+        mode: "0755"

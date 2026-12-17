@@ -1,0 +1,7 @@
+---
+postgresql_config_dir: /etc/postgresql/18/main
+postgresql_listen_addresses: "localhost,{{ ansible_host }}"
+postgresql_app_ip: "{{ hostvars[groups['app'][0]]['ansible_host'] }}"
+postgresql_database_name: ansible_lab
+postgresql_application_user: ansible_app
+postgresql_port: 5432

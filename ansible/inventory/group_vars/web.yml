@@ -1,0 +1,5 @@
+---
+site_title: "My Ansible Lab"
+site_message: "Configured using group variables."
+web_backend_host: "{{ hostvars[groups['app'][0]]['ansible_host'] }}"
+web_backend_port: "{{ hostvars[groups['app'][0]]['application_port'] }}"

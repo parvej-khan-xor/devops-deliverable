@@ -1,0 +1,14 @@
+---
+- name: Create lab directories
+  hosts: web
+  gather_facts: false
+  tasks:
+    - name: Create each site directory
+      ansible.builtin.file:
+        path: "/tmp/ansible-lab-site/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - logs
+        - uploads
+        - backups

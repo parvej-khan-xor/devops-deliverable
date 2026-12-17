@@ -1,0 +1,9 @@
+application_packages:
+  - python3
+  - python3-flask
+  - python3-psycopg2
+
+application_service_name: three-tier-app
+application_system_user: www-data
+application_script_path: /usr/local/bin/three-tier-app.py
+application_bind_address: "{{ ansible_host }}"

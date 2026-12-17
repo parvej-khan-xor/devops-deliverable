@@ -1,0 +1,28 @@
+---
+- name: Create a simple lab web page
+  hosts: web
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Ensure the site directory exists
+      ansible.builtin.file:
+        path: /var/www/html
+        state: directory
+        mode: "0755"
+
+    - name: Create the home page
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Show which operating system is hosting the page
+      ansible.builtin.debug:
+        msg: >-
+          Created on {{ ansible_facts.distribution }}
+          {{ ansible_facts.distribution_version }}
+    - name: Confirm the host is Ubuntu
+      ansible.builtin.debug:
+        msg: "The Ubuntu condition matched."
+      when: ansible_facts.distribution == "Ubuntu"
